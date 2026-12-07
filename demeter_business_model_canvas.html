@@ -1,0 +1,199 @@
+
+<style>
+.canvas-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 8px;
+  padding: 12px;
+  font-size: 12px;
+}
+.canvas-cell {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 10px 12px;
+  min-height: 140px;
+}
+.canvas-cell.span2 {
+  grid-column: span 2;
+  min-height: 100px;
+}
+.canvas-cell.span1 {
+  grid-column: span 1;
+}
+.cell-title {
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+.cell-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 6px;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+.dot-purple { background: #7F77DD; }
+.dot-teal   { background: #1D9E75; }
+.dot-amber  { background: #BA7517; }
+.dot-coral  { background: #D85A30; }
+.dot-blue   { background: #378ADD; }
+
+.accent-purple { border-top: 2px solid #7F77DD; }
+.accent-teal   { border-top: 2px solid #1D9E75; }
+.accent-amber  { border-top: 2px solid #BA7517; }
+.accent-coral  { border-top: 2px solid #D85A30; }
+.accent-blue   { border-top: 2px solid #378ADD; }
+
+.header-bar {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 10px 16px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0.5px solid var(--color-border-tertiary);
+}
+.header-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.header-sub {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-weight: 500;
+}
+.badge-purple { background: #EEEDFE; color: #3C3489; }
+</style>
+
+<div style="padding: 0 0 1rem;">
+  <div class="header-bar">
+    <div style="width:36px;height:36px;background:#EEEDFE;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;">🌾</div>
+    <div>
+      <div class="header-title">DEMETER — Business Model Canvas</div>
+      <div class="header-sub">Uzaktan Tarımsal Danışmanlık Platformu</div>
+    </div>
+    <span class="badge badge-purple" style="margin-left:auto;">B2C / B2B</span>
+  </div>
+
+  <div class="canvas-grid">
+
+    <!-- Row 1: KP, KA+KR, VP, CR, CS -->
+    <!-- Kilit Ortaklar -->
+    <div class="canvas-cell accent-purple">
+      <div class="cell-title">🤝 Kilit Ortaklar</div>
+      <div class="cell-item"><div class="dot dot-purple"></div>Ziraat odaları ve mühendis sertifika kurumları</div>
+      <div class="cell-item"><div class="dot dot-purple"></div>Tarım Bakanlığı / İl müdürlükleri</div>
+      <div class="cell-item"><div class="dot dot-purple"></div>Mobil altyapı sağlayıcıları (görüntülü arama API)</div>
+      <div class="cell-item"><div class="dot dot-purple"></div>Yapay zeka / bulut sağlayıcıları</div>
+      <div class="cell-item"><div class="dot dot-purple"></div>Tarım ilaç / girdi firmaları (reçete ortağı)</div>
+    </div>
+
+    <!-- KA + KR tek sütun içinde -->
+    <div style="grid-column: span 1; display: flex; flex-direction: column; gap: 8px;">
+      <div class="canvas-cell accent-amber" style="min-height: 0; flex: 1;">
+        <div class="cell-title">⚙️ Kilit Faaliyetler</div>
+        <div class="cell-item"><div class="dot dot-amber"></div>AI teşhis motorunu geliştir ve eğit</div>
+        <div class="cell-item"><div class="dot dot-amber"></div>Görüntülü danışma eşleştir</div>
+        <div class="cell-item"><div class="dot dot-amber"></div>Bölgesel hastalık / salgın bildirim sistemi</div>
+        <div class="cell-item"><div class="dot dot-amber"></div>Mühendis puanlama & kalite denetimi</div>
+      </div>
+      <div class="canvas-cell accent-amber" style="min-height: 0; flex: 1;">
+        <div class="cell-title">🏗️ Kilit Kaynaklar</div>
+        <div class="cell-item"><div class="dot dot-amber"></div>AI teşhis algoritması</div>
+        <div class="cell-item"><div class="dot dot-amber"></div>Sertifikalı ziraat mühendisi ağı</div>
+        <div class="cell-item"><div class="dot dot-amber"></div>Güvenli görüntülü arama altyapısı</div>
+        <div class="cell-item"><div class="dot dot-amber"></div>Kullanıcı verisi ve eşleşme geçmişi</div>
+      </div>
+    </div>
+
+    <!-- Değer Önerisi -->
+    <div class="canvas-cell accent-teal" style="min-height:300px;">
+      <div class="cell-title">💡 Değer Önerisi</div>
+      <div class="cell-item"><div class="dot dot-teal"></div><strong>Çiftçiye:</strong> Uzmana erişim maliyeti & zamanı düşer; ulaşım problemi yok</div>
+      <div class="cell-item"><div class="dot dot-teal"></div>AI ile anlık ön teşhis; doğru uzmana anında yönlendirme</div>
+      <div class="cell-item"><div class="dot dot-teal"></div>Reçete ile somut, uygulanabilir çıktı</div>
+      <div class="cell-item"><div class="dot dot-teal"></div><strong>Mühendise:</strong> Esneklik, puan bazlı kazanç, dijital portföy</div>
+      <div class="cell-item"><div class="dot dot-teal"></div>Bölgesel salgın & hastalık bildirimi (proaktif koruma)</div>
+      <div class="cell-item"><div class="dot dot-teal"></div>Şeffaf puanlama = güvenilir taraf seçimi</div>
+    </div>
+
+    <!-- Müşteri İlişkileri -->
+    <div style="grid-column: span 1; display: flex; flex-direction: column; gap: 8px;">
+      <div class="canvas-cell accent-blue" style="min-height: 0; flex: 1;">
+        <div class="cell-title">💬 Müşteri İlişkileri</div>
+        <div class="cell-item"><div class="dot dot-blue"></div>Self-servis app (AI teşhis)</div>
+        <div class="cell-item"><div class="dot dot-blue"></div>Kişiselleştirilmiş eşleştirme</div>
+        <div class="cell-item"><div class="dot dot-blue"></div>Görüşme sonrası puan & yorum</div>
+        <div class="cell-item"><div class="dot dot-blue"></div>Bölgesel bildirimler (push)</div>
+      </div>
+      <div class="canvas-cell accent-blue" style="min-height: 0; flex: 1;">
+        <div class="cell-title">📢 Kanallar</div>
+        <div class="cell-item"><div class="dot dot-blue"></div>Mobil uygulama (iOS & Android)</div>
+        <div class="cell-item"><div class="dot dot-blue"></div>Ziraat odası ortaklıkları (referans)</div>
+        <div class="cell-item"><div class="dot dot-blue"></div>Sosyal medya (genç çiftçi hedefi)</div>
+        <div class="cell-item"><div class="dot dot-blue"></div>Tarım fuarları & demo etkinlikleri</div>
+      </div>
+    </div>
+
+    <!-- Müşteri Segmentleri -->
+    <div class="canvas-cell accent-coral">
+      <div class="cell-title">👤 Müşteri Segmentleri</div>
+      <div class="cell-item"><div class="dot dot-coral"></div><strong>Birincil:</strong> Genç–orta yaş çiftçiler (tech-savvy, akıllı telefon kullanıcısı)</div>
+      <div class="cell-item"><div class="dot dot-coral"></div>Uzak / kırsal bölge üreticileri (ziraat odasına erişimi zor)</div>
+      <div class="cell-item"><div class="dot dot-coral"></div>Küçük–orta ölçekli tarım işletmeleri</div>
+      <div class="cell-item"><div class="dot dot-coral"></div><strong>İkincil:</strong> Serbest ziraat mühendisleri (ek gelir & portföy)</div>
+    </div>
+
+    <!-- Row 2: Maliyet Yapısı + Gelir Akışları (span) -->
+    <div class="canvas-cell span2 accent-coral" style="min-height:100px;">
+      <div class="cell-title">💸 Maliyet Yapısı</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;">
+        <div class="cell-item"><div class="dot dot-coral"></div>AI model geliştirme & bakım</div>
+        <div class="cell-item"><div class="dot dot-coral"></div>Görüntülü arama altyapısı (bulut)</div>
+        <div class="cell-item"><div class="dot dot-coral"></div>Mühendis doğrulama & onboarding</div>
+        <div class="cell-item"><div class="dot dot-coral"></div>Pazarlama & müşteri edinimi</div>
+        <div class="cell-item"><div class="dot dot-coral"></div>Mobil uygulama geliştirme</div>
+        <div class="cell-item"><div class="dot dot-coral"></div>Müşteri desteği & operasyon</div>
+      </div>
+    </div>
+
+    <!-- Boş orta alan (VP altı) -->
+    <div style="grid-column: span 1; background: transparent;"></div>
+
+    <div class="canvas-cell span2 accent-teal" style="min-height:100px;">
+      <div class="cell-title">💰 Gelir Akışları</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;">
+        <div class="cell-item"><div class="dot dot-teal"></div><strong>Aşama 1 (test):</strong> Ücretsiz — kullanıcı & mühendis tabanı oluştur</div>
+        <div class="cell-item"><div class="dot dot-teal"></div><strong>Aşama 2:</strong> Görüşme başı işlem komisyonu (platform kesintisi)</div>
+        <div class="cell-item"><div class="dot dot-teal"></div>Premium abonelik (sınırsız görüşme paketi)</div>
+        <div class="cell-item"><div class="dot dot-teal"></div>Girdi firmaları ile reçete entegrasyon ücreti</div>
+        <div class="cell-item"><div class="dot dot-teal"></div>Kurumsal paket (kooperatif, tarım şirketleri)</div>
+        <div class="cell-item"><div class="dot dot-teal"></div>Bölgesel veri analizi & raporlama (B2B)</div>
+      </div>
+    </div>
+
+  </div>
+</div>
